@@ -17,4 +17,3 @@ local.properties
 .env
 debug.keystore
 .android-preview/
-!ci/debug.keystore

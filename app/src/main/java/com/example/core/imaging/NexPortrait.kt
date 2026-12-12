@@ -122,7 +122,7 @@ object NexPortrait {
             val c = px[(y + y0) * w + x + x0]
             rr[y * rw + x] = (c shr 16).toByte(); gg[y * rw + x] = (c shr 8).toByte(); bl[y * rw + x] = c.toByte()
         }
-        val radius = max(2f, (f.right - f.left) * w / 45f).toInt()
+        val radius = max(2, (f.right - f.left) * w / 45f).toInt()
         val br = NexDetailEdit.boxBlur(rr, rw, rh, radius)
         val bg = NexDetailEdit.boxBlur(gg, rw, rh, radius)
         val bb = NexDetailEdit.boxBlur(bl, rw, rh, radius)
