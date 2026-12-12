@@ -328,7 +328,7 @@ class MovieExporter(private val context: Context) {
             override fun getOverlaySettings(presentationTimeUs: Long): OverlaySettings =
                 OverlaySettings.Builder().setBackgroundFrameAnchor(0f, -0.78f).build()
         }
-        return OverlayEffect(ImmutableList.of(overlay))
+        return OverlayEffect(listOf<androidx.media3.effect.TextureOverlay>(overlay))
     }
 
     private fun scaleDown(b: Bitmap, maxSide: Int): Bitmap {
