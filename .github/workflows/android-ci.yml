@@ -1,0 +1,53 @@
+name: NexCam Android CI (release bundle)
+
+# Optional: builds a signed release bundle only when you add the signing secrets.
+# For a plain APK use the "Build APK" workflow instead.
+on:
+  workflow_dispatch:
+
+jobs:
+  release-aab:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEYSTORE: ${{ secrets.UPLOAD_KEYSTORE_BASE64 != '' }}
+    steps:
+      - name: Check signing secrets
+        run: |
+          if [ "$HAS_KEYSTORE" != "true" ]; then
+            echo "UPLOAD_KEYSTORE_BASE64 secret is not set. Nothing to do."
+          fi
+
+      - uses: actions/checkout@v4
+        if: env.HAS_KEYSTORE == 'true'
+
+      - name: Set up JDK 17
+        if: env.HAS_KEYSTORE == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        if: env.HAS_KEYSTORE == 'true'
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Decode upload keystore
+        if: env.HAS_KEYSTORE == 'true'
+        run: echo "${{ secrets.UPLOAD_KEYSTORE_BASE64 }}" | base64 -d > my-upload-key.jks
+
+      - name: Build signed release bundle
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
+          STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:bundleRelease
+
+      - name: Upload release bundle
+        if: env.HAS_KEYSTORE == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexcam-release-aab
+          path: app/build/outputs/bundle/release/*.aab

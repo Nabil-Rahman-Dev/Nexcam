@@ -1,0 +1,81 @@
+name: Build APK
+
+# Builds an installable debug APK. Run it from the Actions tab ("Run workflow") or by pushing.
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Accept Android SDK licences
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # Stable debug key from the repo, so the SHA-1/SHA-256 never changes between builds.
+      - name: Use stable debug keystore
+        run: cp ci/debug.keystore debug.keystore
+
+      - name: Show SHA-1 / SHA-256 (for Firebase)
+        run: |
+          {
+            echo "## Firebase fingerprints"
+            echo "Paste these in Firebase Console -> Project settings -> Your apps -> Add fingerprint."
+            echo '```'
+            keytool -list -v -keystore debug.keystore -storepass android -alias androiddebugkey | grep -E "SHA1|SHA256"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Build debug APK
+        env:
+          APPCHECK_DEBUG_TOKEN: ${{ secrets.APPCHECK_DEBUG_TOKEN }}
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexcam-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 30
+
+  unit-tests:
+    # Separate job: a failing test must not stop you from getting the APK.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Accept Android SDK licences
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Use stable debug keystore
+        run: cp ci/debug.keystore debug.keystore
+      - run: chmod +x gradlew
+      - name: Run unit tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-report
+          path: app/build/reports/tests/
+          retention-days: 14

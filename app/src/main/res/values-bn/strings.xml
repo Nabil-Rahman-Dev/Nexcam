@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">নেক্সক্যাম</string>
+    <string name="tagline">সীমার বাইরে ধারণ করুন।</string>
+    <string name="nav_camera">ক্যামেরা</string>
+    <string name="nav_modes">মোডসমূহ</string>
+    <string name="nav_studio">স্টুডিও</string>
+    <string name="nav_gallery">গ্যালারি</string>
+    <string name="nav_ai">এআই</string>
+    <string name="nav_settings">সেটিংস</string>
+
+    <string name="camera_permission_title">ক্যামেরা অনুমতি প্রয়োজন</string>
+    <string name="camera_permission_desc">লাইভ প্রিভিউ, আলো বিশ্লেষণ এবং আপনার ডিভাইসে ছবি ও ভিডিও ধারণের জন্য নেক্সক্যাম-এর ক্যামেরা অনুমতি প্রয়োজন।</string>
+    <string name="grant_camera_permission">ক্যামেরা চালু করুন</string>
+    <string name="mic_permission_needed">ভিডিও অডিও বা ভয়েস শাটারের জন্য মাইক্রোফোন অনুমতি প্রয়োজন।</string>
+    <string name="location_permission_desc">আপনি জিওট্যাগিং চালু করলেই কেবল ঐচ্ছিক লোকেশন EXIF মেটাডেটায় যুক্ত হবে।</string>
+
+    <string name="shutter_button_desc">ছবি তুলুন বা ভিডিও রেকর্ডিং শুরু/বন্ধ করুন</string>
+    <string name="switch_camera_desc">সামনে ও পেছনের ক্যামেরা পরিবর্তন করুন</string>
+    <string name="flash_toggle_desc">ফ্ল্যাশ মোড পরিবর্তন করুন</string>
+    <string name="open_gallery_desc">গ্যালারিতে সাম্প্রতিক ছবি দেখুন</string>
+
+    <string name="cloud_consent_title">ক্লাউড এআই আপলোড সম্মতি</string>
+    <string name="cloud_consent_body">নেক্সক্যাম মূল ছবি ফোনেই সংরক্ষণ করে। সম্মতি দিলে কেবল নির্বাচিত ছবি ও প্রম্পট HTTPS-এর মাধ্যমে Firebase AI Logic-এ পাঠানো হবে। নীরবে কোনো ছবি আপলোড করা হয় না।</string>
+    <string name="cloud_consent_confirm">আপলোড ও প্রসেস করুন</string>
+    <string name="cloud_consent_cancel">শুধু ফোনেই রাখুন</string>
+
+    <string name="capability_report_title">ডিভাইস ক্যামেরা সক্ষমতা রিপোর্ট</string>
+    <string name="feature_registry_title">নেক্সক্যাম ফিচার রেজিস্ট্রি</string>
+    <string name="privacy_policy_title">গোপনীয়তা ও নিরাপত্তা নিয়ন্ত্রণ</string>
+    <string name="developer_credit">নির্মাতা: নাবিল রহমান · নেক্সব্র্যান্ড</string>
+</resources>
